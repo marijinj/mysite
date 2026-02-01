@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<title>💗 Date? 13 თებერვალი 💗</title>
+
+<style>
+body {
+  background: #f7b7c6; /* პასტელ ვარდისფერი */
+  font-family: Arial, sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* მთავარი კარდი */
+.card {
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(6px);
+  padding: 50px;
+  border-radius: 25px;
+  max-width: 700px;
+  width: 90%;
+  margin: 60px auto;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 2;
+}
+
+/* ფოტო */
+.photo {
+  width: 420px;
+  max-width: 100%;
+  border-radius: 20px;
+}
+
+/* საშუალო ტექსტი */
+.mediumText {
+  font-size: 24px;
+  color: #4a1c2f;
+  margin-top: 15px;
+}
+
+/* YES ღილაკი */
+button {
+  margin-top: 25px;
+  font-size: 30px;
+  padding: 18px 65px;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  background: #ff5c8a;
+  color: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 20px rgba(255,92,138,0.4);
+}
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 30px rgba(255,92,138,0.6);
+}
+
+/* ბეკეკები */
+.sheep {
+  position: absolute;
+  font-size: 28px;
+  animation: sheepFloat linear infinite;
+  opacity: 0.9;
+}
+@keyframes sheepFloat {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(20px) translateX(8px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+/* ყვავილები ფონზე */
+.flower {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.5;
+  animation: flowerFloat linear infinite;
+}
+@keyframes flowerFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img src="photo1. jpg.jpg" class="photo" alt="ჩვენი ფოტო">
+
+  <p class="mediumText">
+    ნინი,ჩემო ლამაზო,ხომ არ წავიდეთ სუშიზე ერთად? 🍣💗 თუ თანახმა ხარ, დააჭირე YES. მიყვარხარ💕
+  </p>
+
+  <button onclick="celebrate()">YES 💕</button>
+
+  <audio id="song">
+    <source src="song.mp3.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+function celebrate() {
+  document.getElementById("song").play().catch(()=>{});
+
+  // დახვეწილი ფეირვერკი
+  confetti({
+    particleCount: 120,
+    spread: 80,
+    startVelocity: 35,
+    gravity: 0.8,
+    scalar: 1.1,
+    colors: ['#ff5c8a','#ff85a1','#ffd1dc','#ffffff'],
+    origin: { y: 0.6 }
+  });
+}
+
+/* ბეკეკები — გვერდებზე */
+for (let i = 0; i < 14; i++) {
+  let s = document.createElement("div");
+  s.className = "sheep";
+  s.textContent = "🐑";
+  s.style.top = Math.random() * 500 + "px";
+  s.style.left = (i % 2 === 0 ? Math.random() * 120 : window.innerWidth - Math.random() * 120) + "px";
+  s.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(s);
+}
+
+/* ყვავილები ფონზე */
+for (let i = 0; i < 35; i++) {
+  let f = document.createElement("div");
+  f.className = "flower";
+  f.textContent = "🌸";
+  f.style.top = Math.random() * window.innerHeight + "px";
+  f.style.left = Math.random() * window.innerWidth + "px";
+  f.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
